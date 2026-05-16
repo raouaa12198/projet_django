@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white"><h5>Gérer les créneaux - {{ campagne.nom }}</h5></div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="card">
+                        <div class="card-header bg-info text-white"><h6>Ajouter un créneau</h6></div>
+                        <div class="card-body">
+                            <form method="post">{% csrf_token %}
+                                <div class="mb-2"><label>Heure début</label><input type="time" name="heure_debut" class="form-control" required></div>
+                                <div class="mb-2"><label>Heure fin</label><input type="time" name="heure_fin" class="form-control" required></div>
+                                <div class="mb-2"><label>Capacité max</label><input type="number" name="capacite_max" class="form-control" required></div>
+                                <button type="submit" class="btn btn-info w-100">Ajouter</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <h6>Créneaux existants</h6>
+                    {% if creneaux %}<table class="table">{% for c in creneaux %}
+                        <tr><td>{{ c.heure_debut }} - {{ c.heure_fin }}</td><td>Places: {{ c.places_restantes }}/{{ c.capacite_max }}</td></tr>
+                    {% endfor %}</table>{% else %}<p>Aucun créneau</p>{% endif %}
+                </div>
+            </div>
+            <a href="{% url 'hospitals:mes_campagnes' %}" class="btn btn-secondary mt-3">Retour</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

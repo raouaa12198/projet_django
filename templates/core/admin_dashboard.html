@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4"><i class="fas fa-chart-line"></i> Tableau de bord administrateur</h2>
+    <div class="row mb-4">
+        <div class="col-md-3"><div class="stat-card"><i class="fas fa-users fa-2x text-danger"></i><h3>{{ total_donneurs|default:"0" }}</h3><p>Donneurs</p></div></div>
+        <div class="col-md-3"><div class="stat-card"><i class="fas fa-hospital fa-2x text-danger"></i><h3>{{ total_hopitaux|default:"0" }}</h3><p>Hôpitaux</p></div></div>
+        <div class="col-md-3"><div class="stat-card"><i class="fas fa-tint fa-2x text-danger"></i><h3>{{ total_dons|default:"0" }}</h3><p>Dons</p></div></div>
+        <div class="col-md-3"><div class="stat-card"><i class="fas fa-bell fa-2x text-danger"></i><h3>{{ demandes_actives|default:"0" }}</h3><p>Demandes actives</p></div></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow"><div class="card-header bg-warning"><h5><i class="fas fa-clock"></i> Hôpitaux en attente</h5></div>
+            <div class="card-body">{% if hopitaux_attente %}<table class="table">{% for h in hopitaux_attente %}<tr><td>{{ h.nom }}</td><td>{{ h.ville }}</td><td><a href="{% url 'core:valider_hopital' h.id %}" class="btn btn-success btn-sm">Valider</a></td></tr>{% endfor %}</table>{% else %}<p>Aucun</p>{% endif %}</div></div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow"><div class="card-header bg-danger text-white"><h5>Demandes par groupe</h5></div>
+            <div class="card-body">{% if demandes_par_groupe %}<table class="table">{% for item in demandes_par_groupe %}<tr><td><span class="badge-blood">{{ item.groupe_sanguin }}</span></td><td>{{ item.total }}</td></tr>{% endfor %}</table>{% else %}<p>Aucune</p>{% endif %}</div></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow"><div class="card-header bg-danger text-white d-flex justify-content-between"><h5>Derniers donneurs</h5><a href="{% url 'core:exporter_donneurs' %}" class="btn btn-light btn-sm">Exporter CSV</a></div>
+            <div class="card-body"><table class="table">{% for d in donneurs_recents %}<tr><td>{{ d.user.get_full_name }}</td><td>{{ d.groupe_sanguin }}</td><td>{{ d.ville }}</td><td><a href="{% url 'core:supprimer_donneur' d.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Supprimer ?')">Supprimer</a></td></tr>{% endfor %}</table></div></div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow"><div class="card-header bg-danger text-white"><h5>Demandes récentes</h5></div>
+            <div class="card-body"><table class="table">{% for d in demandes_recentes %}<tr><td>{{ d.hospital.nom }}</td><td>{{ d.groupe_sanguin }}</td><td>{{ d.quantite }} poches</td></tr>{% endfor %}</table></div></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="glass-card p-5">
+                <div class="text-center mb-4">
+                    <div class="mb-3">
+                        <i class="fas fa-heartbeat fa-3x text-danger"></i>
+                    </div>
+                    <h2 class="fw-bold">Enregistrer un Don</h2>
+                    <p class="text-secondary">Partagez votre acte héroïque avec nous.</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label small text-secondary">Hôpital / Centre de don *</label>
+                        <select name="hospital" class="form-select bg-dark text-white border-secondary" required>
+                            <option value="" disabled selected>Sélectionnez l'établissement</option>
+                            {% for h in hopitaux %}
+                                <option value="{{ h.id }}">{{ h.nom }} ({{ h.ville }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Date du don *</label>
+                            <input type="date" name="date_don" class="form-control bg-dark text-white border-secondary" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Patient (Optionnel)</label>
+                            <input type="text" name="patient_name" class="form-control bg-dark text-white border-secondary" placeholder="Nom du bénéficiaire">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small text-secondary">Notes ou Observations</label>
+                        <textarea name="notes" class="form-control bg-dark text-white border-secondary" rows="3" placeholder="Comment s'est passé votre don ?"></textarea>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-premium w-100 py-3">Valider l'enregistrement (+10 pts)</button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <a href="{% url 'donors:mes_dons' %}" class="text-secondary small"><i class="fas fa-arrow-left me-1"></i>Retour au tableau de bord</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

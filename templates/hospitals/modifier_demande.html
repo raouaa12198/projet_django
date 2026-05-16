@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning"><h5>Modifier la demande</h5></div>
+                <div class="card-body">
+                    <form method="post">{% csrf_token %}
+                        <div class="mb-3"><label>Groupe sanguin</label><select name="groupe_sanguin" class="form-control">
+                            <option value="A+" {% if demande.groupe_sanguin == 'A+' %}selected{% endif %}>A+</option>
+                            <option value="A-" {% if demande.groupe_sanguin == 'A-' %}selected{% endif %}>A-</option>
+                            <option value="B+" {% if demande.groupe_sanguin == 'B+' %}selected{% endif %}>B+</option>
+                            <option value="B-" {% if demande.groupe_sanguin == 'B-' %}selected{% endif %}>B-</option>
+                            <option value="AB+" {% if demande.groupe_sanguin == 'AB+' %}selected{% endif %}>AB+</option>
+                            <option value="AB-" {% if demande.groupe_sanguin == 'AB-' %}selected{% endif %}>AB-</option>
+                            <option value="O+" {% if demande.groupe_sanguin == 'O+' %}selected{% endif %}>O+</option>
+                            <option value="O-" {% if demande.groupe_sanguin == 'O-' %}selected{% endif %}>O-</option>
+                        </select></div>
+                        <div class="mb-3"><label>Quantité</label><input type="number" name="quantite" class="form-control" value="{{ demande.quantite }}" required></div>
+                        <div class="mb-3"><label>Date limite</label><input type="datetime-local" name="delai" class="form-control" value="{{ demande.delai|date:'Y-m-d\TH:i' }}" required></div>
+                        <div class="mb-3"><label>Description</label><textarea name="description" class="form-control" rows="4" required>{{ demande.description }}</textarea></div>
+                        <button type="submit" class="btn btn-warning w-100">Enregistrer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white"><h5>Réponses à la demande - {{ demande.groupe_sanguin }}</h5></div>
+        <div class="card-body">
+            <div class="alert alert-info">Demande: {{ demande.quantite }} poches - {{ demande.description }}<br>Date limite: {{ demande.delai|date:"d/m/Y H:i" }}</div>
+            {% if reponses %}
+                <table class="table table-hover">
+                    <thead><tr><th>Donneur</th><th>Groupe</th><th>Date réponse</th><th>Téléphone</th><th>Ville</th></tr></thead>
+                    <tbody>{% for reponse in reponses %}
+                        <tr><td>{{ reponse.donor.user.get_full_name }}</td><td><span class="badge-blood">{{ reponse.donor.groupe_sanguin }}</span></td><td>{{ reponse.date_reponse|date:"d/m/Y H:i" }}</td><td>{{ reponse.donor.user.profile.telephone }}</td><td>{{ reponse.donor.ville }}</td></tr>
+                    {% endfor %}</tbody>
+                </table>
+            {% else %}<p>Aucun donneur n'a encore répondu.</p>{% endif %}
+            <a href="{% url 'hospitals:mes_demandes' %}" class="btn btn-secondary">Retour</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

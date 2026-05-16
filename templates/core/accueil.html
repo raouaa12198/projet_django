@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-start">
+                <h1 class="hero-title">Une goutte de sang, <br><span style="color: var(--primary);">une vie sauvée.</span></h1>
+                <p class="lead text-secondary mb-4 fs-4">Rejoignez la plus grande communauté de donneurs et aidez nos hôpitaux à ne jamais manquer de stock.</p>
+                {% if not user.is_authenticated %}
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        <a href="{% url 'accounts:inscription_donneur' %}" class="btn btn-premium px-5 py-3 fs-5">
+                            <i class="fas fa-heart me-2"></i>Je deviens Donneur
+                        </a>
+                        <a href="{% url 'accounts:inscription_hopital' %}" class="btn btn-outline-light px-5 py-3 fs-5" style="border-radius: 30px;">
+                            <i class="fas fa-hospital me-2"></i>Espace Hôpital
+                        </a>
+                    </div>
+                {% else %}
+                    <a href="{% url 'core:tableau_de_bord' %}" class="btn btn-premium px-5 py-3 fs-5">
+                        <i class="fas fa-tachometer-alt me-2"></i>Mon Espace
+                    </a>
+                {% endif %}
+            </div>
+            <div class="col-lg-6 position-relative text-center">
+                <img src="{% static 'images/hero.png' %}" class="img-fluid floating-animation" style="max-height: 500px; filter: drop-shadow(0 20px 50px rgba(255,46,99,0.3));" alt="Hero Blood Donation">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5 py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">Comment sauver des vies ?</h2>
+        <p class="text-secondary fs-5">Un processus simple, transparent et gratifiant.</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="glass-card p-5 h-100 text-center">
+                <div class="mb-4 d-inline-block p-3 rounded-circle" style="background: rgba(255, 46, 99, 0.1);">
+                    <i class="fas fa-user-plus fa-3x text-danger"></i>
+                </div>
+                <h3 class="h4 fw-bold">1. S'inscrire</h3>
+                <p class="text-secondary">Créez votre profil en 2 minutes et spécifiez votre groupe sanguin.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-5 h-100 text-center">
+                <div class="mb-4 d-inline-block p-3 rounded-circle" style="background: rgba(8, 217, 214, 0.1);">
+                    <i class="fas fa-bell fa-3x text-info"></i>
+                </div>
+                <h3 class="h4 fw-bold">2. Être Alerté</h3>
+                <p class="text-secondary">Recevez des notifications immédiates quand un hôpital proche a besoin de vous.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-5 h-100 text-center">
+                <div class="mb-4 d-inline-block p-3 rounded-circle" style="background: rgba(255, 255, 255, 0.1);">
+                    <i class="fas fa-medal fa-3x text-warning"></i>
+                </div>
+                <h3 class="h4 fw-bold">3. Gagner des Stickers</h3>
+                <p class="text-secondary">Chaque don vous rapporte des points et débloque des stickers exclusifs.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-5" style="background: rgba(255, 255, 255, 0.03);">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <h2 class="display-6 fw-bold mb-4">Statistiques en temps réel</h2>
+                <div class="glass-card p-4 mb-4">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-value me-3">1,240</div>
+                        <div class="text-secondary fs-5">Vies sauvées cette semaine</div>
+                    </div>
+                </div>
+                <div class="glass-card p-4 mb-4">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-value me-3 text-danger">45</div>
+                        <div class="text-secondary fs-5">Hôpitaux partenaires</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="glass-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="mb-0"><i class="fas fa-bolt text-warning me-2"></i>Urgences actuelles</h4>
+                        {% if user.is_authenticated and user.profile.role == 'donor' %}
+                            <span class="badge bg-info-subtle text-info small">Filtré pour votre groupe : {{ user.donor.groupe_sanguin }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Hôpital</th>
+                                    <th>Groupe</th>
+                                    <th>Urgence</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for urgence in urgences %}
+                                    <tr>
+                                        <td>{{ urgence.hospital.nom }}</td>
+                                        <td><span class="badge bg-danger">{{ urgence.groupe_sanguin }}</span></td>
+                                        <td><span class="{% if urgence.statut == 'active' %}text-warning{% else %}text-secondary{% endif %}">Active</span></td>
+                                        <td>
+                                            {% if user.is_authenticated and user.profile.role == 'donor' %}
+                                                <a href="{% url 'donors:repondre_appel' urgence.id %}" class="btn btn-sm btn-outline-danger">Aider</a>
+                                            {% else %}
+                                                <a href="{% url 'accounts:connexion' %}" class="btn btn-sm btn-outline-danger">S'inscrire</a>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="4" class="text-center text-secondary py-4">Aucune urgence compatible pour le moment.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5 py-5">
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+            <h2 class="display-6 fw-bold mb-4">Pourquoi donner son sang ?</h2>
+            <div class="accordion glass-card" id="impactAccordion">
+                <div class="accordion-item bg-transparent border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button bg-transparent text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            <i class="fas fa-users-viewfinder text-danger me-2"></i> Un impact communautaire massif
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#impactAccordion">
+                        <div class="accordion-body text-secondary small">
+                            Un seul don peut sauver jusqu'à 3 vies. Les composants de votre sang (globules rouges, plasma, plaquettes) sont utilisés pour traiter divers besoins médicaux.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item bg-transparent border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-transparent text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            <i class="fas fa-heart-pulse text-info me-2"></i> Avantages pour votre santé
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#impactAccordion">
+                        <div class="accordion-body text-secondary small">
+                            Le don de sang aide à réduire l'excès de fer dans le corps et stimule la production de nouvelles cellules sanguines, maintenant votre système cardiovasculaire en forme.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item bg-transparent border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-transparent text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            <i class="fas fa-vial text-warning me-2"></i> Un bilan de santé gratuit
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#impactAccordion">
+                        <div class="accordion-body text-secondary small">
+                            Avant chaque don, un mini-examen physique est effectué, vous permettant de suivre votre tension artérielle, votre taux d'hémoglobine et plus encore.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="glass-card p-5 text-center">
+                <i class="fas fa-quote-left fa-3x text-danger opacity-25 mb-4"></i>
+                <h4 class="fst-italic mb-4">"Donner mon sang est la chose la plus simple et la plus gratifiante que je fasse chaque trimestre. Savoir que quelqu'un est en vie grâce à moi est indescriptible."</h4>
+                <p class="fw-bold mb-0">Ahmed R.</p>
+                <p class="small text-secondary">Donneur régulier depuis 5 ans</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .accordion-button:not(.collapsed) {
+        color: var(--primary) !important;
+        box-shadow: none !important;
+        background: rgba(255, 46, 99, 0.1) !important;
+    }
+    .accordion-button::after {
+        filter: invert(1);
+    }
+</style>
+{% endblock %}

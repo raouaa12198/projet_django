@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="sidebar">
+                <h5 class="text-danger">Mon espace</h5>
+                <a href="{% url 'donors:mes_dons' %}" class="sidebar-link">Mes dons</a>
+                <a href="{% url 'donors:mes_reponses' %}" class="sidebar-link">Mes réponses</a>
+                <a href="{% url 'campaigns:liste_campagnes' %}" class="sidebar-link">Campagnes</a>
+                <a href="{% url 'campaigns:mes_inscriptions' %}" class="sidebar-link">Mes inscriptions</a>
+                <a href="{% url 'donors:tableau_compatibilite' %}" class="sidebar-link">Compatibilité</a>
+                <a href="{% url 'accounts:modifier_profil' %}" class="sidebar-link">Modifier profil</a>
+                <a href="{% url 'accounts:desactiver_compte' %}" class="sidebar-link text-warning" onclick="return confirm('Désactiver votre compte ?')">Désactiver compte</a>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white"><h5>Mon profil donneur</h5></div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4"><strong>Nom:</strong><br>{{ donor.user.get_full_name }}</div>
+                        <div class="col-md-3"><strong>Groupe:</strong><br><span class="badge-blood">{{ donor.groupe_sanguin }}</span></div>
+                        <div class="col-md-3"><strong>Ville:</strong><br>{{ donor.ville }}</div>
+                        <div class="col-md-2"><strong>Sexe:</strong><br>{{ donor.get_sexe_display }}</div>
+                        <div class="col-md-12 mt-3"><hr><strong>Statistiques:</strong><br>Dons: {{ dons|default:"0" }} | Réponses: {{ reponses|default:"0" }} | Inscriptions: {{ inscriptions|default:"0" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

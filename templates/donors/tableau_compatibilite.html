@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-card p-5">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">Matrice de Compatibilité</h2>
+                    <p class="text-secondary">Découvrez qui vous pouvez aider en fonction de votre groupe sanguin.</p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-bordered align-middle text-center">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th style="width: 20%;">Votre Groupe</th>
+                                <th>Peut donner à</th>
+                                <th>Peut recevoir de</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge bg-danger fs-5">O-</span></td>
+                                <td><span class="badge bg-secondary m-1">Tous les groupes</span> (Donneur Universel)</td>
+                                <td><span class="badge bg-danger m-1">O-</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger fs-5">O+</span></td>
+                                <td><span class="badge bg-danger m-1">O+</span> <span class="badge bg-danger m-1">A+</span> <span class="badge bg-danger m-1">B+</span> <span class="badge bg-danger m-1">AB+</span></td>
+                                <td><span class="badge bg-danger m-1">O+</span> <span class="badge bg-danger m-1">O-</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger fs-5">A-</span></td>
+                                <td><span class="badge bg-danger m-1">A-</span> <span class="badge bg-danger m-1">A+</span> <span class="badge bg-danger m-1">AB-</span> <span class="badge bg-danger m-1">AB+</span></td>
+                                <td><span class="badge bg-danger m-1">A-</span> <span class="badge bg-danger m-1">O-</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger fs-5">A+</span></td>
+                                <td><span class="badge bg-danger m-1">A+</span> <span class="badge bg-danger m-1">AB+</span></td>
+                                <td><span class="badge bg-danger m-1">A+</span> <span class="badge bg-danger m-1">A-</span> <span class="badge bg-danger m-1">O+</span> <span class="badge bg-danger m-1">O-</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger fs-5">B-</span></td>
+                                <td><span class="badge bg-danger m-1">B-</span> <span class="badge bg-danger m-1">B+</span> <span class="badge bg-danger m-1">AB-</span> <span class="badge bg-danger m-1">AB+</span></td>
+                                <td><span class="badge bg-danger m-1">B-</span> <span class="badge bg-danger m-1">O-</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger fs-5">B+</span></td>
+                                <td><span class="badge bg-danger m-1">B+</span> <span class="badge bg-danger m-1">AB+</span></td>
+                                <td><span class="badge bg-danger m-1">B+</span> <span class="badge bg-danger m-1">B-</span> <span class="badge bg-danger m-1">O+</span> <span class="badge bg-danger m-1">O-</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger fs-5">AB-</span></td>
+                                <td><span class="badge bg-danger m-1">AB-</span> <span class="badge bg-danger m-1">AB+</span></td>
+                                <td><span class="badge bg-danger m-1">AB-</span> <span class="badge bg-danger m-1">A-</span> <span class="badge bg-danger m-1">B-</span> <span class="badge bg-danger m-1">O-</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger fs-5">AB+</span></td>
+                                <td><span class="badge bg-danger m-1">AB+</span></td>
+                                <td><span class="badge bg-secondary m-1">Tous les groupes</span> (Receveur Universel)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-5 glass-card p-4 bg-info bg-opacity-10 border-info">
+                    <h5 class="fw-bold"><i class="fas fa-info-circle me-2"></i>Le saviez-vous ?</h5>
+                    <p class="mb-0 small text-secondary">Le groupe <strong>O négatif</strong> est extrêmement précieux car il peut être transfusé à n'importe quel patient en cas d'urgence absolue, sans attendre les tests de compatibilité.</p>
+                </div>
+                
+                <div class="mt-4 text-center">
+                    <a href="{% url 'donors:mes_dons' %}" class="btn btn-premium px-5">Retour à mon espace</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

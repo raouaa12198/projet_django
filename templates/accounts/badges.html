@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-2">Mes Stickers & Badges</h1>
+        <p class="text-secondary fs-5">Collectez des stickers en sauvant des vies !</p>
+        <div class="d-inline-block glass-card px-4 py-2 mt-3">
+            <span class="fs-4 fw-bold text-accent">{{ points }} Points d'Honneur</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for badge in all_badges %}
+            <div class="col-md-4 col-lg-3">
+                <div class="glass-card badge-item {% if badge in user_badges %}active-badge{% else %}locked-badge{% endif %}">
+                    <div class="position-relative">
+                        <img src="{{ badge.image.url }}" class="badge-icon img-fluid" alt="{{ badge.nom }}">
+                        {% if badge not in user_badges %}
+                            <div class="position-absolute top-50 start-50 translate-middle">
+                                <i class="fas fa-lock fa-3x text-white opacity-50"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <h4 class="fw-bold mb-2">{{ badge.nom }}</h4>
+                    <p class="small text-secondary mb-3">{{ badge.description }}</p>
+                    {% if badge not in user_badges %}
+                        <div class="badge bg-secondary">Requis: {{ badge.points_requis }} pts</div>
+                    {% else %}
+                        <div class="badge bg-success"><i class="fas fa-check me-1"></i> Débloqué</div>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="glass-card p-5">
+                    <i class="fas fa-medal fa-4x text-secondary mb-4"></i>
+                    <h3>Aucun badge disponible pour le moment</h3>
+                    <p class="text-secondary">Revenez bientôt pour de nouveaux défis !</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .locked-badge .badge-icon {
+        filter: grayscale(1) blur(2px) opacity(0.3);
+    }
+    .active-badge {
+        border: 2px solid var(--primary) !important;
+        background: rgba(255, 46, 99, 0.05);
+    }
+    .badge-item {
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+</style>
+{% endblock %}

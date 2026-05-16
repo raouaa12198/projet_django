@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white"><h4>Tableau de compatibilité des groupes sanguins</h4></div>
+        <div class="card-body">
+            <div class="alert alert-info"><i class="fas fa-info-circle"></i> O- est donneur universel, AB+ est receveur universel</div>
+            <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead class="table-danger"><tr><th>Groupe donneur</th><th>Peut donner à</th><th>Ne peut PAS donner à</th></tr></thead>
+                    <tbody>
+                        <tr class="table-success"><td><strong>O-</strong></td><td>Tous les groupes</td><td>Aucun</td></tr>
+                        <tr><td><strong>O+</strong></td><td>O+, A+, B+, AB+</td><td>O-, A-, B-, AB-</td></tr>
+                        <tr><td><strong>A-</strong></td><td>A-, A+, AB-, AB+</td><td>O+, O-, B+, B-</td></tr>
+                        <tr><td><strong>A+</strong></td><td>A+, AB+</td><td>O+, O-, A-, B+, B-, AB-</td></tr>
+                        <tr><td><strong>B-</strong></td><td>B-, B+, AB-, AB+</td><td>O-, O+, A-, A+</td></tr>
+                        <tr><td><strong>B+</strong></td><td>B+, AB+</td><td>O+, O-, A+, A-, B-, AB-</td></tr>
+                        <tr><td><strong>AB-</strong></td><td>AB-, AB+</td><td>Tous les autres</td></tr>
+                        <tr class="table-success"><td><strong>AB+</strong></td><td>AB+ uniquement</td><td>Tous les autres</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

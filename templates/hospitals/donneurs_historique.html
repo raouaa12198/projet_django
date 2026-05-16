@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="glass-card p-4">
+                <div class="text-center mb-4">
+                    <div class="mb-3">
+                        <i class="fas fa-hospital fa-4x text-danger"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0">{{ hospital.nom }}</h5>
+                    <p class="text-secondary small">{{ hospital.ville }}</p>
+                </div>
+                <nav class="nav flex-column gap-2">
+                    <a href="{% url 'hospitals:mes_demandes' %}" class="nav-link glass-card p-2"><i class="fas fa-file-medical me-2 text-danger"></i>Demandes Urgentes</a>
+                    <a href="{% url 'hospitals:inventaire' %}" class="nav-link glass-card p-2"><i class="fas fa-boxes me-2 text-info"></i>Gestion des Stocks</a>
+                    <a href="{% url 'hospitals:donneurs_historique' %}" class="nav-link glass-card p-2 active-nav"><i class="fas fa-history me-2 text-success"></i>Historique des Dons</a>
+                    <a href="{% url 'hospitals:mes_campagnes' %}" class="nav-link glass-card p-2"><i class="fas fa-bullhorn me-2 text-warning"></i>Campagnes</a>
+                    <a href="{% url 'accounts:profil' %}" class="nav-link glass-card p-2"><i class="fas fa-id-card me-2 text-white"></i>Profil Hôpital</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0">Historique des Dons Reçus</h4>
+                    <span class="badge bg-success">{{ historique_dons.count }} dons enregistrés</span>
+                </div>
+
+                {% if historique_dons %}
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle mb-0">
+                            <thead>
+                                <tr class="text-secondary small text-uppercase">
+                                    <th>Date</th>
+                                    <th>Donneur</th>
+                                    <th>Groupe</th>
+                                    <th>Bénéficiaire</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for don in historique_dons %}
+                                    <tr>
+                                        <td>{{ don.date_don|date:"d/m/Y" }}</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                {% if don.donor.user.profile.avatar %}
+                                                    <img src="{{ don.donor.user.profile.avatar.url }}" class="rounded-circle me-2" style="width: 30px; height: 30px; object-fit: cover;">
+                                                {% else %}
+                                                    <div class="bg-secondary rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                                        <i class="fas fa-user small"></i>
+                                                    </div>
+                                                {% endif %}
+                                                {{ don.donor.user.get_full_name }}
+                                            </div>
+                                        </td>
+                                        <td><span class="badge bg-danger">{{ don.donor.groupe_sanguin }}</span></td>
+                                        <td><small class="text-info">{{ don.patient_name|default:"-" }}</small></td>
+                                        <td><span class="badge bg-success-subtle text-success border border-success">Validé</span></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-history fa-3x mb-3 opacity-25"></i>
+                        <p class="text-secondary">Aucun don n'a encore été enregistré pour votre hôpital.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .active-nav {
+        background: rgba(255, 46, 99, 0.2) !important;
+        border-left: 4px solid var(--primary) !important;
+    }
+    .nav-link {
+        color: var(--light) !important;
+        transition: 0.3s;
+    }
+    .nav-link:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+    }
+</style>
+{% endblock %}

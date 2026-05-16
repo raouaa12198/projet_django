@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="sidebar">
+                <h5 class="text-danger">Mon espace</h5>
+                <a href="{% url 'donors:mes_dons' %}" class="sidebar-link">Mes dons</a>
+                <a href="{% url 'donors:mes_reponses' %}" class="sidebar-link active">Mes réponses</a>
+                <a href="{% url 'campaigns:liste_campagnes' %}" class="sidebar-link">Campagnes</a>
+                <a href="{% url 'donors:tableau_compatibilite' %}" class="sidebar-link">Compatibilité</a>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white"><h5>Mes réponses aux appels</h5></div>
+                <div class="card-body">{% if reponses %}<table class="table">{% for r in reponses %}<tr><td>{{ r.date_reponse }}</td><td>{{ r.demande.hospital.nom }}</td><td>{{ r.demande.groupe_sanguin }}</td><td>{% if r.statut == 'confirmee' %}<span class="badge bg-success">Confirmée</span>{% else %}<span class="badge bg-warning">En attente</span>{% endif %}</td></tr>{% endfor %}</table>{% else %}<p>Aucune réponse</p>{% endif %}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
