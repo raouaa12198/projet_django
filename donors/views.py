@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from accounts.models import Donor, Hospital, Badge
-from hospitals.models import DemandeUrgente, ReponseAppel
+from hospitals.models import DemandeUrgente, ReponseAppel, PatientBesoin
 from .models import Don
 
 @login_required
@@ -11,7 +11,12 @@ def mes_dons(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    donor = Donor.objects.get(user=request.user)
+    try:
+        donor = Donor.objects.get(user=request.user)
+    except Donor.DoesNotExist:
+        messages.error(request, "Votre profil de donneur n'est pas encore complet.")
+        return redirect('core:tableau_de_bord')
+        
     dons = Don.objects.filter(donor=donor)
     demandes_compatibles = DemandeUrgente.objects.filter(
         groupe_sanguin=donor.groupe_sanguin, statut='active'
@@ -31,7 +36,11 @@ def enregistrer_don(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    donor = Donor.objects.get(user=request.user)
+    try:
+        donor = Donor.objects.get(user=request.user)
+    except Donor.DoesNotExist:
+        messages.error(request, "Profil donneur introuvable.")
+        return redirect('core:tableau_de_bord')
     
     if request.method == 'POST':
         hospital_id = request.POST.get('hospital')
@@ -39,17 +48,31 @@ def enregistrer_don(request):
         notes = request.POST.get('notes')
         patient_name = request.POST.get('patient_name')
         
+        patient_besoin_id = request.POST.get('patient_besoin')
+        
         if not donor.est_eligible():
             messages.error(request, 'Vous n\'êtes pas éligible pour donner.')
             return redirect('donors:mes_dons')
         
         hospital = get_object_or_404(Hospital, id=hospital_id)
+        
+        patient_besoin = None
+        if patient_besoin_id:
+            patient_besoin = PatientBesoin.objects.filter(id=patient_besoin_id).first()
+            if patient_besoin:
+                patient_name = patient_besoin.nom_patient
+                patient_besoin.poches_recues += 1
+                if patient_besoin.poches_recues >= patient_besoin.poches_necessaires:
+                    patient_besoin.cloture = True
+                patient_besoin.save()
+        
         Don.objects.create(
             donor=donor, 
             hospital=hospital, 
             date_don=date_don, 
             notes=notes, 
             patient_name=patient_name,
+            patient_besoin=patient_besoin,
             statut='valide'
         )
         donor.derniere_don_date = date_don
@@ -70,7 +93,38 @@ def enregistrer_don(request):
         return redirect('donors:mes_dons')
     
     hopitaux = Hospital.objects.filter(valide=True)
-    return render(request, 'donors/enregistrer_don.html', {'hopitaux': hopitaux})
+    patients = PatientBesoin.objects.filter(cloture=False)
+    
+    # If a patient ID is passed in URL
+    patient_id = request.GET.get('patient_id')
+    selected_patient = None
+    if patient_id:
+        selected_patient = PatientBesoin.objects.filter(id=patient_id).first()
+
+    return render(request, 'donors/enregistrer_don.html', {
+        'hopitaux': hopitaux, 
+        'patients': patients,
+        'selected_patient': selected_patient
+    })
+
+@login_required
+def besoins_patients(request):
+    if request.user.profile.role != 'donor':
+        messages.error(request, 'Accès non autorisé.')
+        return redirect('core:tableau_de_bord')
+    
+    try:
+        donor = Donor.objects.get(user=request.user)
+    except Donor.DoesNotExist:
+        messages.error(request, "Profil donneur introuvable.")
+        return redirect('core:tableau_de_bord')
+        
+    besoins = PatientBesoin.objects.filter(
+        groupe_sanguin=donor.groupe_sanguin, 
+        cloture=False
+    ).order_by('-date_demande')
+    
+    return render(request, 'donors/besoins_patients.html', {'besoins': besoins, 'donor': donor})
 
 @login_required
 def repondre_appel(request, demande_id):
@@ -78,7 +132,11 @@ def repondre_appel(request, demande_id):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    donor = Donor.objects.get(user=request.user)
+    try:
+        donor = Donor.objects.get(user=request.user)
+    except Donor.DoesNotExist:
+        messages.error(request, "Profil donneur introuvable.")
+        return redirect('core:tableau_de_bord')
     demande = get_object_or_404(DemandeUrgente, id=demande_id, statut='active')
     
     if demande.groupe_sanguin != donor.groupe_sanguin:
@@ -103,7 +161,11 @@ def mes_reponses(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    donor = Donor.objects.get(user=request.user)
+    try:
+        donor = Donor.objects.get(user=request.user)
+    except Donor.DoesNotExist:
+        messages.error(request, "Profil donneur introuvable.")
+        return redirect('core:tableau_de_bord')
     reponses = ReponseAppel.objects.filter(donor=donor)
     return render(request, 'donors/mes_reponses.html', {'reponses': reponses})
 

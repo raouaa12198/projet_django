@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-card overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-lg-4 bg-info p-5 text-white d-flex flex-column justify-content-center">
+                        <h2 class="fw-bold mb-4">Besoin d'aide ?</h2>
+                        <p class="mb-4">Créez votre compte pour être mis en relation avec des donneurs compatibles et suivre vos demandes.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle me-2"></i> Publiez vos besoins</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2"></i> Soyez notifié des dons</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2"></i> Gérez votre dossier</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-8 p-5">
+                        <div class="mb-4">
+                            <h3 class="fw-bold">Inscription Patient / Bénéficiaire</h3>
+                            <p class="text-secondary small">Les champs marqués d'une étoile (*) sont obligatoires.</p>
+                        </div>
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Nom d'utilisateur *</label>
+                                    <input type="text" name="username" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Email *</label>
+                                    <input type="email" name="email" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Prénom *</label>
+                                    <input type="text" name="prenom" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Nom *</label>
+                                    <input type="text" name="nom" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Mot de passe *</label>
+                                    <input type="password" name="password" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Confirmer mot de passe *</label>
+                                    <input type="password" name="password2" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Groupe Sanguin *</label>
+                                    <select name="groupe_sanguin" class="form-select bg-dark text-white border-secondary" required>
+                                        <option value="A+">A+</option><option value="A-">A-</option>
+                                        <option value="B+">B+</option><option value="B-">B-</option>
+                                        <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                        <option value="O+">O+</option><option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Ville *</label>
+                                    <input type="text" name="ville" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Téléphone *</label>
+                                    <input type="tel" name="telephone" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-12 mt-4">
+                                    <hr class="border-secondary">
+                                    <h5 class="fw-bold text-info mb-3">Détails de votre besoin de sang</h5>
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="form-label small text-secondary">Hôpital Traitant *</label>
+                                    <select name="hospital" class="form-select bg-dark text-white border-secondary" required>
+                                        <option value="" disabled selected>Où êtes-vous hospitalisé(e) ?</option>
+                                        {% for h in hopitaux %}
+                                            <option value="{{ h.id }}">{{ h.nom }} ({{ h.ville }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small text-secondary">Poches nécessaires *</label>
+                                    <input type="number" name="poches_necessaires" class="form-control bg-dark text-white border-secondary" min="1" value="1" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label small text-secondary">Message aux donneurs (Optionnel)</label>
+                                    <textarea name="description" class="form-control bg-dark text-white border-secondary" rows="2" placeholder="Ex: C'est pour une urgence chirurgicale..."></textarea>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-info w-100 py-3 text-white fw-bold">Créer mon compte patient</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

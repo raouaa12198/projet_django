@@ -16,7 +16,11 @@ def s_inscrire(request, creneau_id):
         messages.error(request, 'Seuls les donneurs peuvent s\'inscrire.')
         return redirect('core:tableau_de_bord')
     
-    donor = Donor.objects.get(user=request.user)
+    try:
+        donor = Donor.objects.get(user=request.user)
+    except Donor.DoesNotExist:
+        messages.error(request, "Profil donneur introuvable.")
+        return redirect('core:tableau_de_bord')
     creneau = get_object_or_404(Creneau, id=creneau_id)
     
     if creneau.places_restantes <= 0:
@@ -44,7 +48,11 @@ def mes_inscriptions(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    donor = Donor.objects.get(user=request.user)
+    try:
+        donor = Donor.objects.get(user=request.user)
+    except Donor.DoesNotExist:
+        messages.error(request, "Profil donneur introuvable.")
+        return redirect('core:tableau_de_bord')
     inscriptions = InscriptionCreneau.objects.filter(donor=donor).order_by('-date_inscription')
     return render(request, 'campaigns/mes_inscriptions.html', {'inscriptions': inscriptions})
 
@@ -54,7 +62,11 @@ def annuler_inscription(request, inscription_id):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    donor = Donor.objects.get(user=request.user)
+    try:
+        donor = Donor.objects.get(user=request.user)
+    except Donor.DoesNotExist:
+        messages.error(request, "Profil donneur introuvable.")
+        return redirect('core:tableau_de_bord')
     inscription = get_object_or_404(InscriptionCreneau, id=inscription_id, donor=donor)
     
     creneau = inscription.creneau

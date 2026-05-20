@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="glass-card p-4">
+                <h5 class="text-danger fw-bold mb-4">Mon Espace</h5>
+                <nav class="nav flex-column gap-2">
+                    <a href="{% url 'donors:mes_dons' %}" class="sidebar-link"><i class="fas fa-tint me-2"></i>Mes dons</a>
+                    <a href="{% url 'donors:mes_reponses' %}" class="sidebar-link"><i class="fas fa-reply me-2"></i>Mes réponses</a>
+                    <a href="{% url 'campaigns:liste_campagnes' %}" class="sidebar-link active-nav"><i class="fas fa-calendar-alt me-2"></i>Campagnes</a>
+                    <a href="{% url 'campaigns:mes_inscriptions' %}" class="sidebar-link"><i class="fas fa-clipboard-check me-2"></i>Mes inscriptions</a>
+                    <a href="{% url 'accounts:profil' %}" class="sidebar-link"><i class="fas fa-user me-2"></i>Mon profil</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0 text-white">Campagnes de collecte</h2>
+                <span class="badge bg-danger rounded-pill px-3">{{ campagnes.count }} disponibles</span>
+            </div>
+
+            {% if campagnes %}
+                <div class="row g-4">
+                    {% for campagne in campagnes %}
+                        <div class="col-md-6">
+                            <div class="glass-card h-100 overflow-hidden">
+                                <div class="p-4">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <h4 class="text-danger fw-bold mb-0">{{ campagne.nom }}</h4>
+                                        <div class="small text-secondary"><i class="fas fa-hospital me-1"></i>{{ campagne.hospital.nom }}</div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <div class="text-secondary small mb-1"><i class="fas fa-calendar me-2"></i>{{ campagne.date|date:"d F Y" }}</div>
+                                        <div class="text-secondary small mb-1"><i class="fas fa-map-marker-alt me-2"></i>{{ campagne.lieu }}</div>
+                                        <div class="text-info small"><i class="fas fa-tint me-2"></i>Groupes: {{ campagne.groupes_cibles }}</div>
+                                    </div>
+
+                                    <h6 class="fw-bold mb-3 small text-uppercase text-secondary">Créneaux disponibles :</h6>
+                                    <div class="d-flex flex-column gap-2">
+                                        {% for creneau in campagne.creneaux.all %}
+                                            <div class="glass-card p-3 bg-opacity-10 border-0">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <div class="fw-bold small text-white">{{ creneau.heure_debut }} - {{ creneau.heure_fin }}</div>
+                                                        <div class="small text-secondary">{{ creneau.places_restantes }} places libres</div>
+                                                    </div>
+                                                    {% if creneau.places_restantes > 0 %}
+                                                        <a href="{% url 'campaigns:s_inscrire' creneau.id %}" class="btn btn-premium btn-sm px-3">
+                                                            S'inscrire
+                                                        </a>
+                                                    {% else %}
+                                                        <button class="btn btn-secondary btn-sm px-3" disabled>Complet</button>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="glass-card p-5 text-center">
+                    <i class="fas fa-calendar-times fa-4x text-secondary opacity-25 mb-4"></i>
+                    <h4 class="text-secondary">Aucune campagne disponible pour le moment.</h4>
+                    <p class="text-secondary small">Revenez plus tard pour voir les nouveaux besoins.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .active-nav {
+        background: rgba(255, 46, 99, 0.2) !important;
+        border-left: 4px solid var(--primary) !important;
+        color: var(--primary) !important;
+    }
+    .sidebar-link {
+        display: block;
+        padding: 12px;
+        color: #ccc;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+    .sidebar-link:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="glass-card p-4 mb-4">
+                <h5 class="text-danger fw-bold mb-4">Espace Hôpital</h5>
+                <nav class="nav flex-column gap-2">
+                    <a href="{% url 'hospitals:mes_demandes' %}" class="sidebar-link"><i class="fas fa-exclamation-circle me-2"></i>Demandes Urgentes</a>
+                    <a href="{% url 'hospitals:mes_patients' %}" class="sidebar-link active-nav"><i class="fas fa-users-medical me-2"></i>Besoins Patients</a>
+                    <a href="{% url 'hospitals:mes_campagnes' %}" class="sidebar-link"><i class="fas fa-calendar-alt me-2"></i>Nos Campagnes</a>
+                    <a href="{% url 'hospitals:inventaire' %}" class="sidebar-link"><i class="fas fa-warehouse me-2"></i>Stock de Sang</a>
+                    <a href="{% url 'hospitals:donneurs_historique' %}" class="sidebar-link"><i class="fas fa-history me-2"></i>Historique Dons</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0 text-white">Besoins spécifiques des patients</h2>
+                <button class="btn btn-premium" data-bs-toggle="modal" data-bs-target="#addPatientModal">
+                    <i class="fas fa-plus me-1"></i>Ajouter un patient
+                </button>
+            </div>
+
+            <div class="row g-4">
+                {% for patient in patients %}
+                    <div class="col-md-6">
+                        <div class="glass-card h-100 p-4 {% if patient.cloture %}opacity-50{% endif %}">
+                            <div class="d-flex justify-content-between mb-3">
+                                <h4 class="fw-bold text-white mb-0">{{ patient.nom_patient }}</h4>
+                                <span class="badge-blood">{{ patient.groupe_sanguin }}</span>
+                            </div>
+                            
+                            <p class="text-secondary small mb-3">{{ patient.description }}</p>
+                            
+                            <div class="progress mb-3" style="height: 10px; background: rgba(255,255,255,0.1);">
+                                <div class="progress-bar bg-danger" style="width: {% widthratio patient.poches_recues patient.poches_necessaires 100 %}%"></div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small text-secondary">
+                                    {{ patient.poches_recues }} / {{ patient.poches_necessaires }} poches reçues
+                                </span>
+                                {% if not patient.cloture %}
+                                    <a href="{% url 'hospitals:cloturer_patient' patient.id %}" class="btn btn-outline-secondary btn-sm">Clôturer</a>
+                                {% else %}
+                                    <span class="badge bg-success small">Clôturé</span>
+                                {% endif %}
+                            </div>
+
+                            <hr class="my-3 border-secondary opacity-25">
+                            
+                            <h6 class="small fw-bold text-uppercase text-secondary mb-2">Donneurs ayant aidé :</h6>
+                            <ul class="list-unstyled small text-secondary">
+                                {% for don in patient.dons.all %}
+                                    <li><i class="fas fa-heart text-danger me-2"></i>{{ don.donor.user.get_full_name }} ({{ don.date_don|date:"d/m/Y" }})</li>
+                                {% empty %}
+                                    <li class="fst-italic">Aucun don pour le moment</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="col-12">
+                        <div class="glass-card p-5 text-center">
+                            <p class="text-secondary">Aucun besoin patient enregistré.</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addPatientModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-card p-4">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold text-white">Nouveau besoin patient</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Nom du patient</label>
+                        <input type="text" name="nom_patient" class="form-control glass-input" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label small text-secondary">Groupe Sanguin</label>
+                            <select name="groupe_sanguin" class="form-control glass-input" required>
+                                <option value="A+">A+</option><option value="A-">A-</option>
+                                <option value="B+">B+</option><option value="B-">B-</option>
+                                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                <option value="O+">O+</option><option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label small text-secondary">Poches nécessaires</label>
+                            <input type="number" name="poches_necessaires" class="form-control glass-input" value="1" min="1" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Description / Urgence</label>
+                        <textarea name="description" class="form-control glass-input" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="submit" class="btn btn-premium w-100">Publier le besoin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .active-nav {
+        background: rgba(255, 46, 99, 0.2) !important;
+        border-left: 4px solid var(--primary) !important;
+    }
+    .sidebar-link {
+        display: block;
+        padding: 10px;
+        color: #ccc;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+    .sidebar-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+    .badge-blood {
+        background: var(--primary);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}

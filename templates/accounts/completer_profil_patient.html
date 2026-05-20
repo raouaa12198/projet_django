@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="glass-card p-5">
+                <div class="text-center mb-4">
+                    <i class="fas fa-user-edit fa-3x text-info mb-3"></i>
+                    <h2 class="fw-bold">Compléter votre profil Patient</h2>
+                    <p class="text-secondary">Dernière étape pour accéder à votre espace personnalisé.</p>
+                </div>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Groupe Sanguin *</label>
+                        <select name="groupe_sanguin" class="form-select bg-dark text-white border-secondary" required>
+                            <option value="A+">A+</option><option value="A-">A-</option>
+                            <option value="B+">B+</option><option value="B-">B-</option>
+                            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                            <option value="O+">O+</option><option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Ville *</label>
+                        <input type="text" name="ville" class="form-control bg-dark text-white border-secondary" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Description du besoin (Optionnel)</label>
+                        <textarea name="description_besoin" class="form-control bg-dark text-white border-secondary" rows="3" placeholder="Ex: Besoin urgent de sang O+ suite à une chirurgie..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-info w-100 py-3 text-white fw-bold">Finaliser mon inscription</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

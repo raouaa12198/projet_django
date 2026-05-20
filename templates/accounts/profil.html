@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% if profile.role == 'donor' %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="sidebar">
+                <h5 class="text-danger">Mon espace</h5>
+                <a href="{% url 'donors:mes_dons' %}" class="sidebar-link">Mes dons</a>
+                <a href="{% url 'donors:mes_reponses' %}" class="sidebar-link">Mes réponses</a>
+                <a href="{% url 'campaigns:liste_campagnes' %}" class="sidebar-link">Campagnes</a>
+                <a href="{% url 'campaigns:mes_inscriptions' %}" class="sidebar-link">Mes inscriptions</a>
+                <a href="{% url 'donors:tableau_compatibilite' %}" class="sidebar-link">Compatibilité</a>
+                <a href="{% url 'accounts:modifier_profil' %}" class="sidebar-link">Modifier profil</a>
+                {% if not donor %}
+                    <a href="{% url 'accounts:completer_profil' %}" class="sidebar-link bg-danger text-white">Compléter mon profil</a>
+                {% endif %}
+                <a href="{% url 'accounts:desactiver_compte' %}" class="sidebar-link text-warning" onclick="return confirm('Désactiver votre compte ?')">Désactiver compte</a>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h5>Mon profil donneur</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <strong>Nom:</strong><br>
+                            {% if donor %}
+                                {{ donor.user.get_full_name|default:donor.user.username }}
+                            {% else %}
+                                {{ request.user.get_full_name|default:request.user.username }}
+                            {% endif %}
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Groupe:</strong><br>
+                            <span class="badge-blood">{{ donor.groupe_sanguin|default:"Non spécifié" }}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Ville:</strong><br>
+                            {% if donor %}
+                                {{ donor.ville|default:"Non spécifiée" }}
+                            {% else %}
+                                {{ profile.ville|default:"Non spécifiée" }}
+                            {% endif %}
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Sexe:</strong><br>
+                            {% if donor %}
+                                {% if donor.sexe == 'H' %}Homme{% elif donor.sexe == 'F' %}Femme{% else %}Non spécifié{% endif %}
+                            {% else %}
+                                Non spécifié
+                            {% endif %}
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <hr>
+                            <strong>Statistiques:</strong><br>
+                            Dons: {{ dons|default:"0" }} | 
+                            Réponses: {{ reponses|default:"0" }} | 
+                            Inscriptions: {{ inscriptions|default:"0" }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% elif profile.role == 'hospital' %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="sidebar">
+                <h5 class="text-danger">Mon espace</h5>
+                <a href="{% url 'hospitals:mes_demandes' %}" class="sidebar-link">Demandes urgentes</a>
+                <a href="{% url 'hospitals:mes_campagnes' %}" class="sidebar-link">Mes campagnes</a>
+                <a href="{% url 'hospitals:inventaire' %}" class="sidebar-link">Stock de Sang</a>
+                <a href="{% url 'accounts:modifier_profil' %}" class="sidebar-link">Modifier profil</a>
+                {% if not hospital %}
+                    <a href="{% url 'accounts:completer_profil' %}" class="sidebar-link bg-info text-white">Compléter mon profil</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h5>Mon profil hôpital</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Nom:</strong><br>
+                            {% if hospital %}
+                                {{ hospital.nom }}
+                            {% else %}
+                                {{ request.user.username }} (Détails non complétés)
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Ville:</strong><br>
+                            {% if hospital %}
+                                {{ hospital.ville }}
+                            {% else %}
+                                {{ profile.ville|default:"Non spécifiée" }}
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Téléphone:</strong><br>
+                            {% if hospital %}
+                                {{ hospital.telephone }}
+                            {% else %}
+                                {{ profile.telephone|default:"Non spécifié" }}
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Agrément:</strong><br>
+                            {{ hospital.agrement|default:"Non spécifié" }}
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <strong>Adresse:</strong><br>
+                            {% if hospital %}
+                                {{ hospital.adresse }}
+                            {% else %}
+                                {{ profile.adresse|default:"Non spécifiée" }}
+                            {% endif %}
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <strong>Statut:</strong><br>
+                            {% if hospital %}
+                                {% if hospital.valide %}
+                                    <span class="text-success">Validé</span>
+                                {% else %}
+                                    <span class="text-warning">En attente de validation</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-danger">Profil non créé</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% elif profile.role == 'patient' %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="sidebar">
+                <h5 class="text-info">Mon espace Patient</h5>
+                <a href="{% url 'accounts:modifier_profil' %}" class="sidebar-link">Modifier profil</a>
+                {% if not patient %}
+                    <a href="{% url 'accounts:completer_profil' %}" class="sidebar-link bg-info text-white">Compléter mon profil</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card shadow border-info mb-4">
+                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Mon profil Patient / Bénéficiaire</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>Nom:</strong><br>
+                            {{ request.user.get_full_name|default:request.user.username }}
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Groupe:</strong><br>
+                            <span class="badge bg-danger">{{ patient.groupe_sanguin|default:"Non spécifié" }}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Ville:</strong><br>
+                            {{ patient.ville|default:profile.ville|default:"Non spécifiée" }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {% if not besoins or besoins.0.cloture %}
+            <div class="card shadow border-danger mb-4">
+                <div class="card-body text-center p-5">
+                    <i class="fas fa-hand-holding-medical fa-3x text-danger mb-3"></i>
+                    <h3 class="fw-bold">Publier mon cas</h3>
+                    <p class="text-secondary mb-4">Avez-vous besoin de sang ? Publiez votre cas pour qu'il apparaisse instantanément chez les donneurs compatibles et dans votre hôpital.</p>
+                    <a href="{% url 'accounts:nouvelle_demande_patient' %}" class="btn btn-danger btn-lg px-5 rounded-pill shadow-sm">
+                        <i class="fas fa-bullhorn me-2"></i> Publier mon cas
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if besoins %}
+            <div class="card shadow border-secondary">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Mon Cas Actuel (Suivi des dons)</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Hôpital</th>
+                                    <th>Progression (Poches reçues)</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for besoin in besoins %}
+                                <tr>
+                                    <td>{{ besoin.date_demande|date:"d/m/Y" }}</td>
+                                    <td><strong>{{ besoin.hospital.nom }}</strong></td>
+                                    <td style="min-width: 200px;">
+                                        <div class="d-flex align-items-center">
+                                            <div class="progress flex-grow-1 me-2" style="height: 12px; border-radius: 10px;">
+                                                <div class="progress-bar progress-bar-striped progress-bar-animated {% if besoin.cloture %}bg-success{% else %}bg-danger{% endif %}" role="progressbar" style="width: {% widthratio besoin.poches_recues besoin.poches_necessaires 100 %}%"></div>
+                                            </div>
+                                            <span class="fw-bold">{{ besoin.poches_recues }}/{{ besoin.poches_necessaires }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if besoin.cloture %}
+                                            <span class="badge bg-success rounded-pill px-3 py-2"><i class="fas fa-check-circle me-1"></i>Clôturé</span>
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2"><i class="fas fa-hourglass-half me-1"></i>En attente</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% elif profile.role == 'admin' %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h5><i class="fas fa-user-shield"></i> Mon profil administrateur</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <strong>Nom d'utilisateur:</strong><br>
+                            {{ request.user.username }}
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <strong>Email:</strong><br>
+                            {{ request.user.email }}
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <strong>Rôle:</strong><br>
+                            <span class="badge bg-danger">Administrateur</span>
+                        </div>
+                        <div class="col-md-12 mt-4">
+                            <a href="/admin/" class="btn btn-danger">
+                                <i class="fas fa-tachometer-alt"></i> Accéder à l'administration
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<style>
+    .sidebar {
+        background: white;
+        border-radius: 10px;
+        padding: 1rem;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .sidebar-link {
+        display: block;
+        padding: 10px;
+        color: #333;
+        text-decoration: none;
+        border-radius: 8px;
+        margin-bottom: 5px;
+    }
+    .sidebar-link:hover {
+        background: #fdecea;
+        color: #e74c3c;
+    }
+    .badge-blood {
+        background: #e74c3c;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        display: inline-block;
+    }
+</style>
+{% endblock %}

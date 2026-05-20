@@ -2,6 +2,77 @@
 {% load static %}
 
 {% block content %}
+<!-- Floating Motivational Stickers -->
+<div class="floating-stickers-container">
+    <div class="floating-sticker sticker-1 glass-card px-3 py-2">🩸 Chaque goutte compte!</div>
+    <div class="floating-sticker sticker-2 glass-card px-3 py-2">🦸‍♂️ Soyez un héros</div>
+    <div class="floating-sticker sticker-3 glass-card px-3 py-2">❤️ Sauvez 3 vies</div>
+    <div class="floating-sticker sticker-4 glass-card px-3 py-2">✨ Générosité pure</div>
+    <div class="floating-sticker sticker-5 glass-card px-3 py-2">⏳ 10 min = 1 vie</div>
+    <div class="floating-sticker sticker-6 glass-card px-3 py-2">💪 Vous avez le pouvoir</div>
+    <div class="floating-sticker sticker-7 glass-card px-3 py-2">👩‍⚕️ Les hôpitaux vous remercient</div>
+    <div class="floating-sticker sticker-8 glass-card px-3 py-2">🚑 Urgence vitale</div>
+    <div class="floating-sticker sticker-9 glass-card px-3 py-2">🎁 Le plus beau des cadeaux</div>
+    <div class="floating-sticker sticker-10 glass-card px-3 py-2">🌍 Ensemble, on est plus forts</div>
+    <div class="floating-sticker sticker-11 glass-card px-3 py-2">🥰 Partagez la vie</div>
+    <div class="floating-sticker sticker-12 glass-card px-3 py-2">🌟 Devenez un donneur régulier</div>
+</div>
+
+<style>
+    .floating-stickers-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0; /* Behind main content */
+        overflow: hidden;
+    }
+    .floating-sticker {
+        position: absolute;
+        bottom: -100px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(255, 46, 99, 0.2);
+        animation: floatUp linear infinite;
+        opacity: 0;
+        white-space: nowrap;
+    }
+    
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(-10deg) scale(0.8); opacity: 0; }
+        10% { opacity: 0.8; transform: translateY(-10vh) rotate(0deg) scale(1); }
+        90% { opacity: 0.8; transform: translateY(-90vh) rotate(10deg) scale(1); }
+        100% { transform: translateY(-120vh) rotate(20deg) scale(0.8); opacity: 0; }
+    }
+
+    .sticker-1 { left: 5%; animation-duration: 25s; animation-delay: 0s; }
+    .sticker-2 { left: 25%; animation-duration: 20s; animation-delay: 5s; }
+    .sticker-3 { left: 55%; animation-duration: 28s; animation-delay: 2s; }
+    .sticker-4 { left: 75%; animation-duration: 22s; animation-delay: 8s; }
+    .sticker-5 { left: 15%; animation-duration: 26s; animation-delay: 12s; }
+    .sticker-6 { left: 85%; animation-duration: 24s; animation-delay: 15s; }
+    .sticker-7 { left: 40%; animation-duration: 27s; animation-delay: 4s; }
+    .sticker-8 { left: 65%; animation-duration: 21s; animation-delay: 10s; }
+    .sticker-9 { left: 10%; animation-duration: 23s; animation-delay: 18s; }
+    .sticker-10 { left: 90%; animation-duration: 29s; animation-delay: 7s; }
+    .sticker-11 { left: 35%; animation-duration: 25s; animation-delay: 14s; }
+    .sticker-12 { left: 80%; animation-duration: 26s; animation-delay: 1s; }
+
+    /* Ensure main content is clickable and above stickers */
+    .hero-section, .container {
+        position: relative;
+        z-index: 1;
+    }
+</style>
+
 <div class="hero-section">
     <div class="container">
         <div class="row align-items-center">
@@ -13,9 +84,14 @@
                         <a href="{% url 'accounts:inscription_donneur' %}" class="btn btn-premium px-5 py-3 fs-5">
                             <i class="fas fa-heart me-2"></i>Je deviens Donneur
                         </a>
-                        <a href="{% url 'accounts:inscription_hopital' %}" class="btn btn-outline-light px-5 py-3 fs-5" style="border-radius: 30px;">
-                            <i class="fas fa-hospital me-2"></i>Espace Hôpital
-                        </a>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'accounts:inscription_hopital' %}" class="btn btn-outline-light px-4 py-3 fs-6" style="border-radius: 30px;">
+                                <i class="fas fa-hospital me-2"></i>Espace Hôpital
+                            </a>
+                            <a href="{% url 'accounts:inscription_patient' %}" class="btn btn-outline-info px-4 py-3 fs-6" style="border-radius: 30px;">
+                                <i class="fas fa-user-injured me-2"></i>Besoin de sang
+                            </a>
+                        </div>
                     </div>
                 {% else %}
                     <a href="{% url 'core:tableau_de_bord' %}" class="btn btn-premium px-5 py-3 fs-5">

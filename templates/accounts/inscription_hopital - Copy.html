@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white"><h4><i class="fas fa-hospital"></i> Inscription Hôpital</h4></div>
+                <div class="card-body">
+                    <div class="alert alert-info">Votre compte sera activé après validation par l'administrateur.</div>
+                    <form method="post">{% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3"><label>Nom d'utilisateur *</label><input type="text" name="username" class="form-control" required></div>
+                            <div class="col-md-6 mb-3"><label>Email *</label><input type="email" name="email" class="form-control" required></div>
+                            <div class="col-md-6 mb-3"><label>Nom hôpital *</label><input type="text" name="nom" class="form-control" required></div>
+                            <div class="col-md-6 mb-3"><label>Téléphone *</label><input type="tel" name="telephone" class="form-control" required></div>
+                            <div class="col-md-6 mb-3"><label>Mot de passe *</label><input type="password" name="password" class="form-control" required></div>
+                            <div class="col-md-6 mb-3"><label>Confirmer *</label><input type="password" name="password2" class="form-control" required></div>
+                            <div class="col-md-6 mb-3"><label>Ville *</label><input type="text" name="ville" class="form-control" required></div>
+                            <div class="col-md-6 mb-3"><label>N° Agrément *</label><input type="text" name="agrement" class="form-control" required></div>
+                            <div class="col-md-12 mb-3"><label>Adresse *</label><textarea name="adresse" class="form-control" rows="2" required></textarea></div>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">S'inscrire</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

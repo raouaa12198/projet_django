@@ -16,8 +16,11 @@ def accueil(request):
     
     # Filtering urgencies based on compatibility if user is a donor
     if request.user.is_authenticated and hasattr(request.user, 'profile') and request.user.profile.role == 'donor':
-        donor = Donor.objects.get(user=request.user)
-        urgences = DemandeUrgente.objects.filter(statut='active', groupe_sanguin=donor.groupe_sanguin).order_by('-date_creation')[:5]
+        donor = Donor.objects.filter(user=request.user).first()
+        if donor:
+            urgences = DemandeUrgente.objects.filter(statut='active', groupe_sanguin=donor.groupe_sanguin).order_by('-date_creation')[:5]
+        else:
+            urgences = DemandeUrgente.objects.filter(statut='active').order_by('-date_creation')[:5]
     else:
         urgences = DemandeUrgente.objects.filter(statut='active').order_by('-date_creation')[:5]
     
@@ -39,11 +42,21 @@ def tableau_de_bord(request):
         profile = Profile.objects.create(user=request.user, role=role)
     
     if profile.role == 'donor':
-        return redirect('donors:mes_dons')
+        if Donor.objects.filter(user=request.user).exists():
+            return redirect('donors:mes_dons')
+        else:
+            messages.warning(request, "Veuillez compléter votre profil donneur.")
+            return redirect('accounts:profil')
     elif profile.role == 'hospital':
-        return redirect('hospitals:mes_demandes')
+        if Hospital.objects.filter(user=request.user).exists():
+            return redirect('hospitals:mes_demandes')
+        else:
+            messages.warning(request, "Veuillez compléter votre profil hôpital.")
+            return redirect('accounts:profil')
     elif profile.role == 'admin':
         return redirect('core:admin_dashboard')
+    elif profile.role == 'patient':
+        return redirect('accounts:profil')
     return redirect('core:accueil')
 
 @staff_member_required

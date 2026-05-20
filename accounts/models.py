@@ -16,6 +16,7 @@ class Profile(models.Model):
     ROLE_CHOICES = (
         ('donor', 'Donneur'),
         ('hospital', 'Hôpital'),
+        ('patient', 'Patient / Bénéficiaire'),
         ('admin', 'Administrateur'),
     )
     
@@ -86,6 +87,16 @@ class Hospital(models.Model):
     
     def __str__(self):
         return f"{self.nom} - {'Validé' if self.valide else 'En attente'}"
+
+class Patient(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    groupe_sanguin = models.CharField(max_length=3, choices=Profile.GROUPE_SANGUIN_CHOICES)
+    ville = models.CharField(max_length=100)
+    description_besoin = models.TextField(blank=True)
+    date_inscription = models.DateTimeField(auto_now_add=True)
+    
+    def __str__(self):
+        return f"Patient {self.user.get_full_name()} ({self.groupe_sanguin})"
 
 @receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):

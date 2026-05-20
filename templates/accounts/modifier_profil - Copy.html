@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="glass-card p-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">Modifier le Profil</h2>
+                    <p class="text-secondary">Personnalisez votre compte BloodConnect</p>
+                </div>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="text-center mb-4">
+                        <div class="position-relative d-inline-block">
+                            {% if profile.avatar %}
+                                <img src="{{ profile.avatar.url }}" id="avatar-preview" class="avatar-sticker" style="width: 120px; height: 120px;">
+                            {% else %}
+                                <img src="{% static 'images/default_avatar.png' %}" id="avatar-preview" class="avatar-sticker" style="width: 120px; height: 120px;">
+                            {% endif %}
+                            <label for="avatar-input" class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle p-2 border border-white" style="cursor: pointer;">
+                                <i class="fas fa-camera"></i>
+                            </label>
+                            <input type="file" name="avatar" id="avatar-input" class="d-none" accept="image/*" onchange="previewImage(this)">
+                        </div>
+                        <p class="small text-secondary mt-2">Cliquez pour changer votre avatar</p>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Prénom</label>
+                            <input type="text" name="prenom" class="form-control bg-dark text-white border-secondary" value="{{ user.first_name }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Nom</label>
+                            <input type="text" name="nom" class="form-control bg-dark text-white border-secondary" value="{{ user.last_name }}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small text-secondary">Email</label>
+                            <input type="email" name="email" class="form-control bg-dark text-white border-secondary" value="{{ user.email }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Téléphone</label>
+                            <input type="text" name="telephone" class="form-control bg-dark text-white border-secondary" value="{{ profile.telephone }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Ville</label>
+                            <input type="text" name="ville" class="form-control bg-dark text-white border-secondary" value="{{ profile.ville }}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small text-secondary">Adresse</label>
+                            <textarea name="adresse" class="form-control bg-dark text-white border-secondary" rows="2">{{ profile.adresse }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-premium w-100 py-3">Enregistrer les modifications</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('avatar-preview').src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+{% endblock %}

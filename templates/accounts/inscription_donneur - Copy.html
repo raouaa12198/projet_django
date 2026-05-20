@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-card overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-lg-4 bg-primary p-5 text-white d-flex flex-column justify-content-center">
+                        <h2 class="fw-bold mb-4">Bienvenue, Héros.</h2>
+                        <p class="mb-4">En vous inscrivant, vous faites le premier pas pour sauver des vies dans votre communauté.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle me-2"></i> Recevez des alertes urgentes</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2"></i> Gagnez des stickers exclusifs</li>
+                            <li class="mb-3"><i class="fas fa-check-circle me-2"></i> Suivez votre impact réel</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-8 p-5">
+                        <div class="mb-4">
+                            <h3 class="fw-bold">Inscription Donneur</h3>
+                            <p class="text-secondary small">Les champs marqués d'une étoile (*) sont obligatoires.</p>
+                        </div>
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Nom d'utilisateur *</label>
+                                    <input type="text" name="username" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Email *</label>
+                                    <input type="email" name="email" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Prénom *</label>
+                                    <input type="text" name="prenom" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Nom *</label>
+                                    <input type="text" name="nom" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Mot de passe *</label>
+                                    <input type="password" name="password" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Confirmer mot de passe *</label>
+                                    <input type="password" name="password2" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small text-secondary">Date de naissance *</label>
+                                    <input type="date" name="date_naissance" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small text-secondary">Sexe *</label>
+                                    <select name="sexe" class="form-select bg-dark text-white border-secondary" required>
+                                        <option value="H">Homme</option>
+                                        <option value="F">Femme</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small text-secondary">Groupe Sanguin *</label>
+                                    <select name="groupe_sanguin" class="form-select bg-dark text-white border-secondary" required>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Ville *</label>
+                                    <input type="text" name="ville" class="form-control bg-dark text-white border-secondary" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-secondary">Téléphone</label>
+                                    <input type="tel" name="telephone" class="form-control bg-dark text-white border-secondary">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-secondary">Adresse</label>
+                                    <textarea name="adresse" class="form-control bg-dark text-white border-secondary" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-premium w-100 py-3">Créer mon compte de sauveur</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

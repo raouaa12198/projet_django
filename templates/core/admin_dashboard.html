@@ -20,7 +20,7 @@
     </div>
     <div class="row">
         <div class="col-md-6 mb-4">
-            <div class="card shadow"><div class="card-header bg-danger text-white d-flex justify-content-between"><h5>Derniers donneurs</h5><a href="{% url 'core:exporter_donneurs' %}" class="btn btn-light btn-sm">Exporter CSV</a></div>
+            <div class="card shadow"><div class="card-header bg-danger text-white"><h5>Derniers donneurs</h5></div>
             <div class="card-body"><table class="table">{% for d in donneurs_recents %}<tr><td>{{ d.user.get_full_name }}</td><td>{{ d.groupe_sanguin }}</td><td>{{ d.ville }}</td><td><a href="{% url 'core:supprimer_donneur' d.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Supprimer ?')">Supprimer</a></td></tr>{% endfor %}</table></div></div>
         </div>
         <div class="col-md-6 mb-4">
@@ -29,4 +29,26 @@
         </div>
     </div>
 </div>
+
+<style>
+    .stat-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    .badge-blood {
+        background: #e74c3c;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        display: inline-block;
+        font-weight: bold;
+    }
+</style>
 {% endblock %}

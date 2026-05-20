@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="glass-card p-5">
+                <div class="text-center mb-4">
+                    <div class="mb-3 d-inline-block p-3 rounded-circle" style="background: rgba(8, 217, 214, 0.1);">
+                        <i class="fas fa-hospital-user fa-3x text-info"></i>
+                    </div>
+                    <h2 class="fw-bold">Compléter le profil Hôpital</h2>
+                    <p class="text-secondary">Identifiez votre établissement pour commencer à publier des demandes.</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-12 mb-4">
+                            <label class="form-label text-secondary small text-uppercase fw-bold">Nom de l'Hôpital</label>
+                            <input type="text" name="nom" class="form-control glass-input" placeholder="Ex: Hôpital Central" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-secondary small text-uppercase fw-bold">Téléphone</label>
+                            <input type="text" name="telephone" class="form-control glass-input" placeholder="71 000 000" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-secondary small text-uppercase fw-bold">N° d'Agrément</label>
+                            <input type="text" name="agrement" class="form-control glass-input" placeholder="AG-123456" required>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-secondary small text-uppercase fw-bold">Ville</label>
+                            <input type="text" name="ville" class="form-control glass-input" placeholder="Ex: Tunis" required>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-secondary small text-uppercase fw-bold">Adresse</label>
+                            <input type="text" name="adresse" class="form-control glass-input" placeholder="Rue de la Liberté" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-premium w-100 py-3 mt-2" style="background: linear-gradient(135deg, #08d9d6 0%, #00adb5 100%);">
+                        Soumettre mon profil <i class="fas fa-paper-plane ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

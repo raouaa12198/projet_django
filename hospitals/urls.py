@@ -13,5 +13,7 @@ urlpatterns = [
     path('campagnes/nouvelle/', views.nouvelle_campagne, name='nouvelle_campagne'),
     path('campagnes/creneaux/<int:campagne_id>/', views.gerer_creneaux, name='gerer_creneaux'),
     path('inventaire/', views.inventaire, name='inventaire'),
+    path('patients/', views.mes_patients, name='mes_patients'),
+    path('patients/cloturer/<int:patient_id>/', views.cloturer_patient, name='cloturer_patient'),
     path('historique-donneurs/', views.donneurs_historique, name='donneurs_historique'),
 ]

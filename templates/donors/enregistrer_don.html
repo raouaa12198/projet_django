@@ -32,10 +32,17 @@
                             <label class="form-label small text-secondary">Date du don *</label>
                             <input type="date" name="date_don" class="form-control bg-dark text-white border-secondary" required>
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label small text-secondary">Patient (Optionnel)</label>
-                            <input type="text" name="patient_name" class="form-control bg-dark text-white border-secondary" placeholder="Nom du bénéficiaire">
-                        </div>
+                    <div class="mb-4">
+                        <label class="form-label small text-secondary">Bénéficiaire (Optionnel)</label>
+                        <select name="patient_besoin" class="form-select bg-dark text-white border-secondary mb-2">
+                            <option value="">Don général (aucun patient spécifique)</option>
+                            {% for p in patients %}
+                                <option value="{{ p.id }}" {% if selected_patient.id == p.id %}selected{% endif %}>
+                                    Patient: {{ p.nom_patient }} ({{ p.groupe_sanguin }} - {{ p.hospital.nom }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <input type="text" name="patient_name" class="form-control bg-dark text-white border-secondary" placeholder="Ou saisissez le nom manuellement" value="{{ selected_patient.nom_patient|default:'' }}">
                     </div>
 
                     <div class="mb-4">

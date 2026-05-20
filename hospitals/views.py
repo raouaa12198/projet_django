@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils import timezone
 from accounts.models import Hospital, Profile, Donor
-from .models import DemandeUrgente, ReponseAppel, BloodInventory
+from .models import DemandeUrgente, ReponseAppel, BloodInventory, PatientBesoin
 from donors.models import Don
 from campaigns.models import Campagne, Creneau
 
@@ -13,7 +13,11 @@ def donneurs_historique(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     historique_dons = Don.objects.filter(hospital=hospital).order_by('-date_don')
     
     return render(request, 'hospitals/donneurs_historique.html', {
@@ -27,7 +31,11 @@ def inventaire(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     inventory = BloodInventory.objects.filter(hospital=hospital)
     
     if request.method == 'POST':
@@ -47,7 +55,11 @@ def mes_demandes(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     if not hospital.valide:
         messages.warning(request, 'Compte en attente de validation.')
     
@@ -60,7 +72,11 @@ def nouvelle_demande(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     if not hospital.valide:
         messages.error(request, 'Compte non validé.')
         return redirect('hospitals:mes_demandes')
@@ -82,7 +98,11 @@ def modifier_demande(request, demande_id):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     demande = get_object_or_404(DemandeUrgente, id=demande_id, hospital=hospital)
     
     if request.method == 'POST':
@@ -98,7 +118,11 @@ def modifier_demande(request, demande_id):
 
 @login_required
 def cloturer_demande(request, demande_id):
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     demande = get_object_or_404(DemandeUrgente, id=demande_id, hospital=hospital)
     demande.statut = 'cloturee'
     demande.save()
@@ -107,7 +131,11 @@ def cloturer_demande(request, demande_id):
 
 @login_required
 def voir_reponses(request, demande_id):
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     demande = get_object_or_404(DemandeUrgente, id=demande_id, hospital=hospital)
     reponses = ReponseAppel.objects.filter(demande=demande)
     return render(request, 'hospitals/voir_reponses.html', {'demande': demande, 'reponses': reponses})
@@ -118,7 +146,11 @@ def mes_campagnes(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     campagnes = Campagne.objects.filter(hospital=hospital)
     return render(request, 'hospitals/mes_campagnes.html', {'campagnes': campagnes})
 
@@ -128,7 +160,11 @@ def nouvelle_campagne(request):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     
     if request.method == 'POST':
         campagne = Campagne.objects.create(
@@ -147,7 +183,11 @@ def gerer_creneaux(request, campagne_id):
         messages.error(request, 'Accès non autorisé.')
         return redirect('core:tableau_de_bord')
     
-    hospital = Hospital.objects.get(user=request.user)
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
     campagne = get_object_or_404(Campagne, id=campagne_id, hospital=hospital)
     creneaux = Creneau.objects.filter(campagne=campagne)
     
@@ -161,3 +201,44 @@ def gerer_creneaux(request, campagne_id):
         return redirect('hospitals:gerer_creneaux', campagne_id=campagne_id)
     
     return render(request, 'hospitals/gerer_creneaux.html', {'campagne': campagne, 'creneaux': creneaux})
+
+@login_required
+def mes_patients(request):
+    if request.user.profile.role != 'hospital':
+        messages.error(request, 'Accès non autorisé.')
+        return redirect('core:tableau_de_bord')
+    
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
+        
+    patients = PatientBesoin.objects.filter(hospital=hospital).order_by('-date_demande')
+    
+    if request.method == 'POST':
+        PatientBesoin.objects.create(
+            hospital=hospital,
+            nom_patient=request.POST.get('nom_patient'),
+            groupe_sanguin=request.POST.get('groupe_sanguin'),
+            poches_necessaires=request.POST.get('poches_necessaires'),
+            description=request.POST.get('description', '')
+        )
+        messages.success(request, 'Demande pour patient ajoutée.')
+        return redirect('hospitals:mes_patients')
+        
+    return render(request, 'hospitals/mes_patients.html', {'hospital': hospital, 'patients': patients})
+
+@login_required
+def cloturer_patient(request, patient_id):
+    try:
+        hospital = Hospital.objects.get(user=request.user)
+    except Hospital.DoesNotExist:
+        messages.error(request, "Profil hôpital introuvable.")
+        return redirect('core:tableau_de_bord')
+        
+    patient = get_object_or_404(PatientBesoin, id=patient_id, hospital=hospital)
+    patient.cloture = True
+    patient.save()
+    messages.success(request, f'Dossier de {patient.nom_patient} clôturé.')
+    return redirect('hospitals:mes_patients')

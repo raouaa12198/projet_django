@@ -55,3 +55,17 @@ class BloodInventory(models.Model):
     
     def __str__(self):
         return f"{self.hospital.nom} - {self.groupe_sanguin}: {self.quantite} poches"
+
+class PatientBesoin(models.Model):
+    hospital = models.ForeignKey(Hospital, on_delete=models.CASCADE, related_name='patients_besoins')
+    patient_user = models.ForeignKey('accounts.Patient', on_delete=models.SET_NULL, null=True, blank=True, related_name='besoins')
+    nom_patient = models.CharField(max_length=100)
+    groupe_sanguin = models.CharField(max_length=3)
+    poches_necessaires = models.IntegerField(default=1)
+    poches_recues = models.IntegerField(default=0)
+    date_demande = models.DateTimeField(default=timezone.now)
+    description = models.TextField(blank=True)
+    cloture = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f"Besoin pour {self.nom_patient} ({self.groupe_sanguin}) - {self.hospital.nom}"

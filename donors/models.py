@@ -13,6 +13,7 @@ class Don(models.Model):
     hospital = models.ForeignKey(Hospital, on_delete=models.CASCADE)
     date_don = models.DateField(default=timezone.now)
     notes = models.TextField(blank=True)
+    patient_besoin = models.ForeignKey('hospitals.PatientBesoin', on_delete=models.SET_NULL, null=True, blank=True, related_name='dons')
     patient_name = models.CharField(max_length=100, blank=True, null=True)
     statut = models.CharField(max_length=20, choices=STATUT_CHOICES, default='valide')
     

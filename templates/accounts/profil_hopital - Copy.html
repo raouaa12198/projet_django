@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="sidebar">
+                <h5 class="text-danger">Mon espace</h5>
+                <a href="{% url 'hospitals:mes_demandes' %}" class="sidebar-link">Demandes urgentes</a>
+                <a href="{% url 'hospitals:mes_campagnes' %}" class="sidebar-link">Mes campagnes</a>
+                <a href="{% url 'accounts:modifier_profil' %}" class="sidebar-link">Modifier profil</a>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white"><h5>Mon profil hôpital</h5></div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6"><strong>Nom:</strong><br>{{ hospital.nom }}</div>
+                        <div class="col-md-6"><strong>Ville:</strong><br>{{ hospital.ville }}</div>
+                        <div class="col-md-6"><strong>Téléphone:</strong><br>{{ hospital.telephone }}</div>
+                        <div class="col-md-6"><strong>Agrément:</strong><br>{{ hospital.agrement }}</div>
+                        <div class="col-md-12 mt-3"><strong>Adresse:</strong><br>{{ hospital.adresse }}</div>
+                        <div class="col-md-12 mt-3"><strong>Statut:</strong><br>{% if hospital.valide %}<span class="text-success">Validé</span>{% else %}<span class="text-warning">En attente de validation</span>{% endif %}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
